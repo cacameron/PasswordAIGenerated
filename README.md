@@ -1,3 +1,8 @@
 # PasswordAIGenerated
 
-#we are using visual Studio code for the backend
+Backend IDE
+- Visual studio code
+
+Front End
+- Html and css
+- 
