@@ -259,7 +259,7 @@ For privacy, submitted passwords should not be stored in application logs or per
 
 ## Authors
 
-**Caitlyn Cameron & Marisa**
+**Caitlyn Cameron & Marisa Littleton**
 
 Computer Science Project | CINF 401
 
