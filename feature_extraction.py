@@ -1,6 +1,9 @@
 
 #PasswordGuard AI Feature Extraction
+
 import re
+import pandas as pd
+from pathlib import Path
 
 
 # 1. DETECT REPEATED CHARACTERS
@@ -77,7 +80,7 @@ def extract_features(password):
             for c in password
         )),
 
-        # Repeated consecutive characters
+        # Consecutive repeated characters
         "has_repeated_char": int(any(
             password[i] == password[i + 1]
             for i in range(len(password) - 1)
@@ -92,16 +95,78 @@ def extract_features(password):
     return features
 
 
-# 5. TEST FEATURE EXTRACTION
+# 5. PROCESS A DATASET
+def process_dataset(file_path):
+
+    # Load cleaned dataset
+    data = pd.read_csv(file_path)
+
+    print("\nDataset loaded successfully!")
+    print("Original records:", len(data))
+
+    # Check for password column
+    if "password" not in data.columns:
+        raise ValueError("Dataset must contain a password column.")
+
+    # Remove records with missing passwords
+    data = data.dropna(subset=["password"]).copy()
+
+    # Convert passwords to strings
+    data["password"] = data["password"].astype(str)
+
+    # Extract features from every password
+    extracted_features = data["password"].apply(
+        extract_features
+    )
+
+    # Convert extracted features into a DataFrame
+    features_df = pd.DataFrame(
+        extracted_features.tolist()
+    )
+
+    # Preserve strength labels for machine learning
+    if "strength" in data.columns:
+        features_df["strength"] = data["strength"].values
+
+    print("\nFeature extraction completed!")
+    print("Total passwords processed:", len(features_df))
+    print("Total features:", len(features_df.columns))
+
+    return features_df
+
+
+# 6. MAIN PROGRAM
 if __name__ == "__main__":
 
-    sample_password = "Password123412!"
+    # Project directory
+    BASE_DIR = Path(__file__).resolve().parent
 
-    results = extract_features(sample_password)
+    # Locate processed dataset
+    file_path = (
+        BASE_DIR
+        / "Dataset"
+        / "Processed"
+        / "Password Strength Classifier_cleaned.csv"
+    )
 
-    print("\nFeature Extraction Results:")
-    print("---------------------------")
+    # Process dataset
+    results = process_dataset(file_path)
 
-    for feature, value in results.items():
+    # Save extracted features
+    output_path = (
+        BASE_DIR
+        / "Dataset"
+        / "Processed"
+        / "Password Strength Classifier_features.csv"
+    )
 
-        print(feature, ":", value)
+    results.to_csv(output_path, index=False)
+
+    print("\nFeature dataset saved successfully!")
+    print(output_path)
+
+    # Display first five records
+    print("\nFirst 5 extracted records:")
+    print(results.head())
+
+    print("\nFeature extraction process completed!")
