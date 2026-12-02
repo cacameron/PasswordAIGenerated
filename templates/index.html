@@ -1,26 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="PasswordGuard AI analyzes password strength and identifies potential security weaknesses.">
     <title>PasswordGuard AI</title>
-
-    <!-- Connect CSS -->
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-
-    <!-- Navigation Bar -->
-    <header>
-        <nav class="navbar">
-            <h1>PasswordGuard AI</h1>
-
-            <ul>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="brand" href="#home"><span class="brand-mark">PG</span><span>PasswordGuard <strong>AI</strong></span></a>
+            <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#analyzer">Password Analyzer</a></li>
                 <li><a href="#dashboard">Dashboard</a></li>
@@ -28,127 +20,145 @@
         </nav>
     </header>
 
-
-    <!-- Welcome Section -->
     <main>
-
-        <section id="home" class="welcome-section">
-            <h2>Protect Your Passwords with AI</h2>
-
-            <p>
-                Analyze password strength, identify potential
-                vulnerabilities, and receive security recommendations
-                using machine learning.
-            </p>
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <p class="eyebrow">AI-POWERED PASSWORD SECURITY</p>
+                <h1>Protect your passwords<br><span>with smarter insights.</span></h1>
+                <p class="hero-copy">Analyze password strength, identify predictable patterns, and receive practical security recommendations using machine learning.</p>
+                <a class="button button-primary" href="#analyzer">Analyze a password <span aria-hidden="true">→</span></a>
+                <p class="privacy-note">For this demonstration, use a sample password. Never enter a password you currently use.</p>
+            </div>
         </section>
 
-
-        <!-- Password Analyzer -->
-        <section id="analyzer" class="analyzer-section">
-
-            <h2>Password Vulnerability Analyzer</h2>
-
-            <p>
-                Enter a sample password below to analyze its strength
-                and identify potential security weaknesses.
-            </p>
-
-            <form id="analyzeForm">
-
-                <label for="password">Enter Password:</label>
-
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter a sample password"
-                    required
-                >
-
-                <button type="button" id="togglePassword">
-                    Show Password
-                </button>
-
-                <button type="submit">
-                    Analyze Password
-                </button>
-
-            </form>
-
-        </section>
-
-
-        <!-- Analysis Results -->
-        <section id="results" class="results-section" hidden>
-
-            <h2>Analysis Results</h2>
-
-            <div class="result-card">
-                <h3>Predicted Password Strength</h3>
-                <p id="strengthResult">Waiting for analysis...</p>
+        <section class="section container" id="analyzer">
+            <div class="section-heading">
+                <p class="eyebrow">PASSWORD CHECKUP</p>
+                <h2>Password Vulnerability Analyzer</h2>
+                <p>Submit a sample password to evaluate its strength and check for common weaknesses.</p>
             </div>
 
-            <div class="result-card">
-                <h3>Potential Vulnerabilities</h3>
-
-                <ul id="vulnerabilityList">
-                    <li>Results will appear here.</li>
-                </ul>
+            <div class="analyzer-panel">
+                <form id="analyzeForm" novalidate>
+                    <label for="password">Sample password</label>
+                    <div class="password-input-wrap">
+                        <input type="password" id="password" name="password" placeholder="Enter a sample password" maxlength="256" autocomplete="off" required>
+                        <button type="button" class="text-button" id="togglePassword" aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                    <div class="form-meta">
+                        <span>Maximum 256 characters</span>
+                        <span id="passwordLength">0 / 256</span>
+                    </div>
+                    <button class="button button-primary analyze-button" type="submit" id="analyzeButton">
+                        <span id="analyzeButtonText">Analyze password</span>
+                        <span class="button-spinner" id="analyzeSpinner" hidden></span>
+                    </button>
+                    <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+                </form>
             </div>
 
-            <div class="result-card">
-                <h3>Security Recommendations</h3>
-
-                <ul id="recommendationList">
-                    <li>Recommendations will appear here.</li>
-                </ul>
-            </div>
-
-        </section>
-
-
-        <!-- Dashboard -->
-        <section id="dashboard" class="dashboard-section">
-
-            <h2>Password Security Dashboard</h2>
-
-            <p>
-                View statistics and performance information from
-                the password dataset and machine learning models.
-            </p>
-
-            <div class="dashboard-cards">
-
-                <div class="dashboard-card">
-                    <h3>Dataset Size</h3>
-                    <p id="datasetSize">Coming soon</p>
+            <section class="results-section" id="results" hidden aria-live="polite">
+                <div class="results-heading">
+                    <div>
+                        <p class="eyebrow">YOUR RESULTS</p>
+                        <h2>Analysis Results</h2>
+                    </div>
+                    <span class="risk-pill" id="riskResult">Risk pending</span>
                 </div>
 
-                <div class="dashboard-card">
-                    <h3>Random Forest Accuracy</h3>
-                    <p id="randomForestAccuracy">Coming soon</p>
+                <div class="result-grid">
+                    <article class="result-card strength-card">
+                        <p class="card-label">Overall password strength</p>
+                        <p class="strength-value" id="strengthResult">Waiting for analysis</p>
+                        <p class="muted" id="strengthExplanation">Based on model predictions and detected patterns.</p>
+                    </article>
+                    <article class="result-card">
+                        <p class="card-label">Common password check</p>
+                        <p class="large-result" id="commonPasswordResult">Not checked</p>
+                        <p class="muted">Checks whether the exact sample appears in the common-password list.</p>
+                    </article>
                 </div>
 
-                <div class="dashboard-card">
-                    <h3>Decision Tree Accuracy</h3>
-                    <p id="decisionTreeAccuracy">Coming soon</p>
+                <div class="result-grid">
+                    <article class="result-card">
+                        <h3>Potential vulnerabilities</h3>
+                        <ul class="result-list" id="vulnerabilityList"><li>Results will appear here.</li></ul>
+                    </article>
+                    <article class="result-card">
+                        <h3>Security recommendations</h3>
+                        <ul class="result-list recommendation-list" id="recommendationList"><li>Recommendations will appear here.</li></ul>
+                    </article>
                 </div>
 
-            </div>
+                <article class="result-card">
+                    <h3>Machine learning model predictions</h3>
+                    <p class="muted">Compare the predictions from both trained classifiers.</p>
+                    <div class="model-grid">
+                        <div class="model-result"><span>Random Forest</span><strong id="randomForestPrediction">Not available</strong></div>
+                        <div class="model-result"><span>Decision Tree</span><strong id="decisionTreePrediction">Not available</strong></div>
+                    </div>
+                </article>
 
+                <article class="result-card">
+                    <h3>Extracted password features</h3>
+                    <p class="muted">These values are calculated from the sample password.</p>
+                    <div class="feature-grid" id="featureGrid"></div>
+                </article>
+                <p class="limitations" id="limitations"></p>
+            </section>
         </section>
 
+        <section class="dashboard-section" id="dashboard">
+            <div class="container section">
+                <div class="section-heading">
+                    <p class="eyebrow">PROJECT OVERVIEW</p>
+                    <h2>Password Security Dashboard</h2>
+                    <p>Explore the dataset and performance metrics from the trained machine learning models.</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <article class="dashboard-card">
+                        <span class="dashboard-icon">▦</span>
+                        <p class="card-label">Dataset records</p>
+                        <p class="dashboard-value" id="datasetSize">Loading...</p>
+                        <p class="muted" id="datasetStatus">Processed training dataset</p>
+                    </article>
+                    <article class="dashboard-card">
+                        <span class="dashboard-icon">◎</span>
+                        <p class="card-label">Random Forest accuracy</p>
+                        <p class="dashboard-value" id="randomForestAccuracy">Loading...</p>
+                        <p class="muted" id="randomForestStatus">Model evaluation</p>
+                    </article>
+                    <article class="dashboard-card">
+                        <span class="dashboard-icon">◇</span>
+                        <p class="card-label">Decision Tree accuracy</p>
+                        <p class="dashboard-value" id="decisionTreeAccuracy">Loading...</p>
+                        <p class="muted" id="decisionTreeStatus">Model evaluation</p>
+                    </article>
+                </div>
+
+                <article class="result-card distribution-card">
+                    <div class="distribution-header">
+                        <div><h3>Password strength distribution</h3><p class="muted">Number of records in each dataset category.</p></div>
+                        <button type="button" class="text-button" id="refreshDashboard">Refresh</button>
+                    </div>
+                    <div id="strengthDistribution" class="distribution-list">
+                        <p class="muted">Loading dataset statistics...</p>
+                    </div>
+                    <p class="form-message" id="dashboardMessage" role="status"></p>
+                </article>
+            </div>
+        </section>
     </main>
 
-
-    <!-- Footer -->
-    <footer>
-        <p>PasswordGuard AI | AI-Based Password Vulnerability Analysis</p>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <span class="brand footer-brand"><span class="brand-mark">PG</span><span>PasswordGuard <strong>AI</strong></span></span>
+            <p>AI-Based Password Vulnerability Analysis</p>
+            <p class="footer-disclaimer">Educational demonstration. A strength prediction does not guarantee that a password is secure.</p>
+        </div>
     </footer>
 
-
-    <!-- Connect JavaScript -->
-    <script src="{{ url_for('static', filename='script.js') }}"></script>
-
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </body>
 </html>
