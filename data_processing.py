@@ -10,7 +10,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATASET_DIR = BASE_DIR / "Dataset"
 
 
-# 1. LOAD THE DATA
+# LOAD THE DATA
 def load_dataset(file_path):
 
     # Count incorrectly formatted rows
@@ -41,7 +41,7 @@ def load_dataset(file_path):
     return data
 
 
-# 2. INSPECT THE DATA
+#  INSPECT THE DATA
 def inspect_dataset(data, dataset_name):
 
     print(f"\n--- Inspecting {dataset_name} ---")
@@ -59,7 +59,7 @@ def inspect_dataset(data, dataset_name):
     print(data.head())
 
 
-# 3. CLEAN THE DATA
+#  CLEAN THE DATA
 def clean_dataset(data):
 
     # Create a copy of the original dataset
@@ -85,7 +85,7 @@ def clean_dataset(data):
     return data
 
 
-# 4. REMOVE DUPLICATES
+#  REMOVE DUPLICATES
 def remove_duplicates(data):
 
     original_rows = len(data)
@@ -101,7 +101,7 @@ def remove_duplicates(data):
     return data
 
 
-# 5. PREPARE THE DATASET
+#  PREPARE THE DATASET
 def prepare_dataset(data):
 
     # Reset index after cleaning
