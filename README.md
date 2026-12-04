@@ -127,11 +127,11 @@ The reported model evaluation results are:
 
 | Model | Accuracy |
 |---|---:|
-| Decision Tree | 100.00% |
+| Decision Tree | 99.99% |
 | Random Forest | 100.00% |
-| Majority-Class Baseline | 73.90% |
+| Majority-Class Baseline | 74.33% |
 
-Both classifiers achieved 100% reported accuracy on the held-out test dataset.
+The Decision Tree achieved 99.99% reported accuracy, and the Random Forest achieved 100% reported accuracy on the held-out test dataset.
 
 Further evaluation using independent password examples, precision, recall, F1-scores, and cross-validation would help determine how well the models generalize to real-world passwords.
 
@@ -164,15 +164,15 @@ A Strong result does not guarantee that a password is secure or has never been c
 ## Project Structure
 
 ```text
-PasswordGuardAI/
+PasswordAIGenerated/
 │
 ├── Dataset/
-│   ├── Raw/
 │   └── Processed/
 │
-├── models/
+├── trained_models/
 │
-├── static/
+├── Static/
+│   ├── script.js
 │   └── style.css
 │
 ├── templates/
@@ -182,10 +182,11 @@ PasswordGuardAI/
 ├── data_processing.py
 ├── dataset_analysis.py
 ├── feature_extraction.py
+├── password_patterns.py
 ├── train_decision_tree.py
 ├── train_random_forest.py
+├── vulnerability_detection.py
 │
-├── requirements.txt
 └── README.md
 ```
 
@@ -200,8 +201,8 @@ PasswordGuardAI/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd PasswordGuardAI
+git clone https://github.com/cacameron/PasswordAIGenerated.git
+cd PasswordAIGenerated
 ```
 
 ### 2. Create a Virtual Environment
@@ -214,13 +215,14 @@ source venv/bin/activate
 ### 3. Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install Flask pandas scikit-learn==1.7.2 joblib
 ```
 
 ### 4. Process the Datasets
 
 ```bash
 python data_processing.py
+python feature_extraction.py
 python dataset_analysis.py
 ```
 
@@ -241,7 +243,6 @@ Open the local development address displayed in the terminal to access the appli
 
 ## Future Improvements
 
-- **Website Integration:** Connect the shared web interface directly to the Python password checker.
 - **Improved Evaluation:** Test models using independent password datasets and additional performance metrics.
 - **Advanced Vulnerability Detection:** Identify additional predictable password structures.
 - **Enhanced Recommendations:** Provide more specific suggestions based on detected weaknesses.
